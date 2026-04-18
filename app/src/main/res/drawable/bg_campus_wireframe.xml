@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="1080dp"
+    android:height="1920dp"
+    android:viewportWidth="1080"
+    android:viewportHeight="1920">
+
+    <!-- Connectivity nodes -->
+    <path
+        android:pathData="M160,320 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0"
+        android:fillColor="@color/navy_900"
+        android:fillAlpha="0.35" />
+    <path
+        android:pathData="M520,430 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0"
+        android:fillColor="@color/navy_900"
+        android:fillAlpha="0.28" />
+    <path
+        android:pathData="M860,360 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0"
+        android:fillColor="@color/navy_900"
+        android:fillAlpha="0.26" />
+
+    <path
+        android:pathData="M160,320 L520,430 L860,360"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/navy_900"
+        android:strokeWidth="2"
+        android:strokeAlpha="0.18" />
+    <path
+        android:pathData="M200,620 L560,560 L920,640"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/navy_900"
+        android:strokeWidth="2"
+        android:strokeAlpha="0.16" />
+
+    <!-- Faint campus building wireframes -->
+    <path
+        android:pathData="M120,1080 L220,1040 L320,1080 L320,1240 L120,1240 Z"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/navy_900"
+        android:strokeWidth="2"
+        android:strokeAlpha="0.10" />
+    <path
+        android:pathData="M760,980 L860,940 L960,980 L960,1260 L760,1260 Z"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/navy_900"
+        android:strokeWidth="2"
+        android:strokeAlpha="0.10" />
+
+    <!-- Academic symbol hint (abstract book/columns) -->
+    <path
+        android:pathData="M520,1260 L620,1240 L720,1260 L720,1500 L520,1500 Z"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/gold_500"
+        android:strokeWidth="2"
+        android:strokeAlpha="0.10" />
+    <path
+        android:pathData="M570,1248 L570,1490"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/navy_900"
+        android:strokeWidth="2"
+        android:strokeAlpha="0.08" />
+    <path
+        android:pathData="M670,1248 L670,1490"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/navy_900"
+        android:strokeWidth="2"
+        android:strokeAlpha="0.08" />
+</vector>
+

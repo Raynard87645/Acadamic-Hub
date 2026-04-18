@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette -->
+    <color name="navy_900">#0B1F3A</color>
+    <color name="navy_800">#112E55</color>
+    <color name="gold_500">#D4AF37</color>
+    <color name="gold_300">#E6C764</color>
+
+    <!-- Supporting accents -->
+    <color name="class_blue_fill">#1E4A9B</color>
+    <color name="class_blue_fill_alt">#143D86</color>
+    <color name="class_teal_fill">#0B6B63</color>
+    <color name="off_hours_fill">#0D2D4F</color>
+
+    <!-- Neutrals -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray_900">#111827</color>
+    <color name="gray_700">#374151</color>
+    <color name="gray_500">#6B7280</color>
+    <color name="gray_200">#E5E7EB</color>
+    <color name="gray_100">#F3F4F6</color>
+</resources>

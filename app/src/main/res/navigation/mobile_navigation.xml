@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_login">
+
+    <fragment
+        android:id="@+id/nav_login"
+        android:name="com.ncu.acadamichub.ui.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login" />
+
+    <fragment
+        android:id="@+id/nav_signup"
+        android:name="com.ncu.acadamichub.ui.auth.SignUpFragment"
+        android:label="Sign up"
+        tools:layout="@layout/fragment_signup" />
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.ncu.acadamichub.ui.home.HomeFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/nav_notifications"
+        android:name="com.ncu.acadamichub.ui.notifications.NotificationsFragment"
+        android:label="@string/menu_notifications"
+        tools:layout="@layout/fragment_notifications" />
+
+    <fragment
+        android:id="@+id/nav_add_notification"
+        android:name="com.ncu.acadamichub.ui.notifications.AddNotificationFragment"
+        android:label="Notification"
+        tools:layout="@layout/fragment_add_notification" />
+
+    <fragment
+        android:id="@+id/nav_courses"
+        android:name="com.ncu.acadamichub.ui.courses.CoursesFragment"
+        android:label="@string/menu_courses"
+        tools:layout="@layout/fragment_courses" />
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.ncu.acadamichub.ui.settings.SettingsFragment"
+        android:label="@string/menu_settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/nav_office_hours"
+        android:name="com.ncu.acadamichub.ui.teaching.OfficeHoursFragment"
+        android:label="@string/menu_office_hours"
+        tools:layout="@layout/fragment_office_hours" />
+
+    <fragment
+        android:id="@+id/nav_create_class_session"
+        android:name="com.ncu.acadamichub.ui.teaching.CreateClassSessionFragment"
+        android:label="@string/menu_add_class_session"
+        tools:layout="@layout/fragment_create_class_session" />
+
+    <fragment
+        android:id="@+id/nav_add_office_hours"
+        android:name="com.ncu.acadamichub.ui.teaching.AddOfficeHoursFragment"
+        android:label="Add office hours"
+        tools:layout="@layout/fragment_add_office_hours" />
+
+    <fragment
+        android:id="@+id/nav_class_details"
+        android:name="com.ncu.acadamichub.ui.classdetails.ClassDetailsFragment"
+        android:label="Class Details"
+        tools:layout="@layout/fragment_class_details" />
+</navigation>

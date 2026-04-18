@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:paddingStart="8dp"
+    android:minHeight="48dp"
+    android:gravity="center_vertical|end">
+
+    <TextView
+        android:id="@+id/nav_drawer_notification_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="22dp"
+        android:paddingHorizontal="7dp"
+        android:paddingVertical="3dp"
+        android:gravity="center"
+        android:textSize="12sp"
+        android:textColor="@color/navy_900"
+        android:fontFamily="sans-serif-medium"
+        android:background="@drawable/bg_nav_drawer_badge"
+        android:visibility="gone"
+        tools:text="12"
+        tools:visibility="visible" />
+</FrameLayout>

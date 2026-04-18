@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.settings.SettingsFragment"
+    android:background="@drawable/bg_campus_gradient">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/settings_auth_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Not signed in"
+                android:textColor="@color/navy_900"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/settings_avatar_preview"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.AcadamicHub.Circle"
+                app:strokeColor="@color/gray_200"
+                app:strokeWidth="1dp"
+                app:srcCompat="@drawable/ic_avatar_placeholder" />
+
+            <EditText
+                android:id="@+id/settings_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Full name"
+                android:layout_marginTop="10dp" />
+
+            <EditText
+                android:id="@+id/settings_id_number"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ID number"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/settings_avatar_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Avatar URL (optional)"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="10dp">
+
+                <Switch
+                    android:id="@+id/settings_mute_notifications"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Mute notifications" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/settings_save_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Save changes" />
+
+            <Button
+                android:id="@+id/settings_sign_out"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Sign Out" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

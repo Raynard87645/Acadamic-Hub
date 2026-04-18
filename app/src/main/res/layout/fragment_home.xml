@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.home.HomeFragment"
+    android:background="@drawable/bg_campus_gradient">
+
+    <!-- Faint wireframe background hinting connectivity/campus life -->
+    <!-- <ImageView
+        android:id="@+id/bg_campus_wireframe"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:alpha="0.08"
+        android:src="@drawable/bg_campus_wireframe" /> -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="28dp">
+
+            <!-- Schedule: month calendar + activities (see Today card below for quick snapshot) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/home_weekly_calendar_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/white"
+                app:strokeColor="@color/gray_200"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Schedule"
+                        android:textColor="@color/navy_900"
+                        android:textSize="16sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Day: list for one date. Week: time grid. Month: dots show days with classes or bookings."
+                        android:textColor="@color/gray_700"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:background="@color/white"
+                        android:padding="4dp">
+
+                        <TextView
+                            android:id="@+id/home_schedule_tab_day"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="Day"
+                            android:textSize="14sp"
+                            android:textColor="@color/navy_900"
+                            android:fontFamily="sans-serif-medium"
+                            android:background="@drawable/bg_segment_unselected" />
+
+                        <TextView
+                            android:id="@+id/home_schedule_tab_week"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="Week"
+                            android:textSize="14sp"
+                            android:textColor="@color/navy_900"
+                            android:fontFamily="sans-serif-medium"
+                            android:background="@drawable/bg_segment_unselected" />
+
+                        <TextView
+                            android:id="@+id/home_schedule_tab_month"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="Month"
+                            android:textSize="14sp"
+                            android:textColor="@color/navy_900"
+                            android:fontFamily="sans-serif-medium"
+                            android:background="@drawable/bg_segment_selected" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/home_day_nav_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/home_day_prev"
+                            android:layout_width="48dp"
+                            android:layout_height="40dp"
+                            android:gravity="center"
+                            android:text="◀"
+                            android:textColor="@color/navy_900"
+                            android:textSize="18sp"
+                            android:background="?attr/selectableItemBackgroundBorderless" />
+
+                        <TextView
+                            android:id="@+id/home_day_nav_label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="—"
+                            android:textColor="@color/navy_900"
+                            android:fontFamily="sans-serif-medium"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/home_day_next"
+                            android:layout_width="48dp"
+                            android:layout_height="40dp"
+                            android:gravity="center"
+                            android:text="▶"
+                            android:textColor="@color/navy_900"
+                            android:textSize="18sp"
+                            android:background="?attr/selectableItemBackgroundBorderless" />
+                    </LinearLayout>
+
+                    <com.kizitonwose.calendar.view.CalendarView
+                        android:id="@+id/home_month_calendar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        app:cv_dayViewResource="@layout/item_calendar_day_cell" />
+
+                    <FrameLayout
+                        android:id="@+id/home_calendar_week_host"
+                        android:layout_width="match_parent"
+                        android:layout_height="360dp"
+                        android:layout_marginTop="4dp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/home_calendar_selected_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Selected day"
+                        android:textColor="@color/navy_900"
+                        android:fontFamily="sans-serif-medium"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:id="@+id/home_calendar_day_events"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical" />
+
+                    <TextView
+                        android:id="@+id/home_week_upcoming_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="All upcoming activities"
+                        android:textColor="@color/navy_900"
+                        android:textSize="15sp" />
+
+                    <LinearLayout
+                        android:id="@+id/home_week_upcoming_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Today dashboard -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/home_today_dashboard_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/white"
+                app:strokeColor="@color/gray_200"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Today"
+                            android:textColor="@color/navy_900"
+                            android:textSize="18sp"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="26dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:background="@drawable/bg_pill_gold_outline"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp">
+
+                            <View
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:background="@color/gold_500"
+                                android:layout_marginEnd="6dp"
+                                android:alpha="0.95"
+                                android:clipToOutline="true"
+                                android:rotation="0" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Live • Updated 2m"
+                                android:textColor="@color/navy_900"
+                                android:textSize="12sp"
+                                android:fontFamily="sans-serif-medium" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/home_today_date_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Today"
+                        android:textColor="@color/gray_700"
+                        android:textSize="13sp" />
+
+                    <!-- Next class -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        app:cardCornerRadius="14dp"
+                        app:cardBackgroundColor="@color/white"
+                        app:strokeColor="@color/gray_200"
+                        app:strokeWidth="0.5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:padding="12dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/home_next_class_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="10:30–11:20"
+                                    android:textSize="12sp"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:textColor="@color/gold_500" />
+
+                                <TextView
+                                    android:id="@+id/home_next_class_course"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="CS 301 — Data Structures"
+                                    android:textSize="16sp"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:textColor="@color/navy_900"
+                                    android:layout_marginTop="4dp" />
+
+                                <TextView
+                                    android:id="@+id/home_next_class_professor"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Prof. Dr. Johnson"
+                                    android:textSize="13sp"
+                                    android:textColor="@color/gray_700"
+                                    android:layout_marginTop="2dp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/home_next_class_details"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:paddingLeft="12dp"
+                                android:paddingRight="12dp"
+                                android:paddingTop="8dp"
+                                android:paddingBottom="8dp"
+                                android:text="Details"
+                                android:textSize="13sp"
+                                android:textColor="@color/navy_900"
+                                android:background="@drawable/bg_book_button" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Office hours -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Office Hours (Today)"
+                        android:textColor="@color/navy_900"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif-medium" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            android:background="@android:color/transparent"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="@color/white"
+                            app:strokeColor="@color/gold_500"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="10dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical">
+
+                                    <ImageView
+                                        android:id="@+id/home_inperson_icon"
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:src="@drawable/ic_map_pin"
+                                        android:tint="@color/gold_500"
+                                        android:contentDescription="@null" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="In-person"
+                                        android:textColor="@color/navy_900"
+                                        android:textSize="12sp"
+                                        android:fontFamily="sans-serif-medium"
+                                        android:layout_marginStart="6dp" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/home_office_inperson_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="09:00–10:00"
+                                    android:textColor="@color/gray_700"
+                                    android:textSize="12sp"
+                                    android:layout_marginTop="6dp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="start"
+                                    android:id="@+id/home_book_inperson"
+                                    android:text="Book"
+                                    android:textColor="@color/navy_900"
+                                    android:textSize="12sp"
+                                    android:paddingLeft="10dp"
+                                    android:paddingRight="10dp"
+                                    android:paddingTop="6dp"
+                                    android:paddingBottom="6dp"
+                                    android:layout_marginTop="8dp"
+                                    android:background="@drawable/bg_book_button" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@android:color/transparent"
+                            android:layout_marginStart="8dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="@color/white"
+                            app:strokeColor="@color/gold_500"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="10dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical">
+
+                                    <ImageView
+                                        android:id="@+id/home_virtual_icon"
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:src="@drawable/ic_video_camera"
+                                        android:tint="@color/gold_500"
+                                        android:contentDescription="@null" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Virtual"
+                                        android:textColor="@color/navy_900"
+                                        android:textSize="12sp"
+                                        android:fontFamily="sans-serif-medium"
+                                        android:layout_marginStart="6dp" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/home_office_virtual_time"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="13:00–14:00"
+                                    android:textColor="@color/gray_700"
+                                    android:textSize="12sp"
+                                    android:layout_marginTop="6dp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:id="@+id/home_book_virtual"
+                                    android:text="Book"
+                                    android:textColor="@color/navy_900"
+                                    android:textSize="12sp"
+                                    android:paddingLeft="10dp"
+                                    android:paddingRight="10dp"
+                                    android:paddingTop="6dp"
+                                    android:paddingBottom="6dp"
+                                    android:layout_marginTop="8dp"
+                                    android:background="@drawable/bg_book_button" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
